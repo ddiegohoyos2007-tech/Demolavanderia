@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giro Lavandería</title>
+<meta name="claude:search" content="Página web de demostración para una lavandería, toda en español: portada con titular grande, servicios con fotos, cómo funciona, precios, calculadora de costo, opiniones, preguntas frecuentes y formulario para agendar recogida a domicilio. Estilo editorial tipo póster, azul cobalto con blanco hueso y un punto rojo de acento. Plantilla de sitio web para lavandería o tintorería.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: seguro, cercano y con humor ligero, como una campaña de calle.
+   IDEA: los afiches de la campaña de la marca: titulares enormes, fotos de ropa limpia, el punto final rojo.
+   PICTURE: pila de jeans doblados en la portada, ventanas de lavadora y una cuadrícula de afiches.
+   COLOUR and TYPE: azul cobalto, blanco hueso, tinta casi negra, punto rojo; Archivo condensada muy pesada + Archivo.
+   LAYOUT: bandas a todo lo ancho, alternando azul y hueso, contenido hasta 1240px. */
+:root{color-scheme:light;--blue:#1a3cf0;--blue2:#0f27b8;--bone:#f3f0ea;--paper:#fbfaf7;--ink:#111214;--mute:#55575e;--red:#ff4423;--line:#dcd8cf}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,8vw,112px) max(5vw,16px)}
+.big{font-stretch:68%;font-weight:900;text-transform:uppercase;line-height:.9;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2.big{font-size:clamp(40px,6.4vw,84px)}
+h3{font-size:21px;line-height:1.2;margin:0 0 6px}
+.dot{color:var(--red)}
+.lead{font-size:clamp(17px,1.5vw,20px);color:var(--mute);max-width:56ch}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font:700 16px Archivo,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.b-red{background:var(--red);color:#fff}
+.b-ink{background:var(--ink);color:#fff}
+.b-line{border-color:currentColor;background:transparent}
+.b-white{background:#fff;color:var(--blue)}
+
+/* barra superior y navegación */
+.top{background:var(--ink);color:#d9dbe2;font-size:14px;padding:9px max(5vw,16px)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:6px 28px;justify-content:space-between}
+.top span b{color:#fff;font-weight:600}
+header{position:sticky;top:0;z-index:20;background:rgba(251,250,247,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;gap:24px;padding:12px max(5vw,16px);max-width:1340px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:900 30px/1 Archivo;font-stretch:70%;letter-spacing:-.01em}
+.logo svg{width:38px;height:38px}
+.links{display:flex;gap:26px;margin-left:auto;list-style:none;padding:0;margin-block:0}
+.links a{text-decoration:none;font-weight:600;font-size:16px}
+.links a:hover{color:var(--blue)}
+.menu{display:none;margin-left:auto;width:46px;height:46px;border-radius:12px;border:2px solid var(--ink);background:none;cursor:pointer}
+.menu i{display:block;width:20px;height:2px;background:var(--ink);margin:4px auto}
+
+/* portada */
+.hero{background:var(--blue);color:#fff;padding:clamp(40px,6vw,80px) max(5vw,16px) 0;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px);align-items:end}
+.hero h1{font-size:clamp(64px,11vw,156px)}
+.hero p{font-size:clamp(18px,1.6vw,21px);max-width:46ch;opacity:.92;margin:24px 0 30px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;padding-bottom:clamp(40px,6vw,80px)}
+.hero .ctas .b-line{color:#fff}
+.shot{position:relative;align-self:stretch;min-height:440px}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:28px 28px 0 0}
+.chip{position:absolute;background:#fff;color:var(--ink);border-radius:18px;padding:14px 18px;box-shadow:0 18px 40px rgba(5,14,70,.28);display:flex;gap:12px;align-items:center;font-size:14px;line-height:1.3}
+.chip b{display:block;font-size:17px}
+.chip .ic{width:42px;height:42px;border-radius:12px;background:var(--blue);display:grid;place-items:center;flex:none}
+.chip .ic svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2}
+.c1{left:-28px;top:16%}.c2{right:18px;bottom:26px}
+.stars{color:#ffb21a;letter-spacing:2px}
+
+/* cinta */
+.tape{background:var(--ink);color:#fff;overflow:hidden;white-space:nowrap;padding:18px 0}
+.tape div{display:inline-flex;gap:40px;animation:roll 38s linear infinite;font:900 26px/1 Archivo;font-stretch:70%;text-transform:uppercase}
+.tape span::after{content:"●";color:var(--red);margin-left:40px;font-size:14px;vertical-align:middle}
+@keyframes roll{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.tape div{animation:none}html{scroll-behavior:auto}}
+
+/* nosotros */
+.about{background:var(--bone)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.photo{border-radius:28px;overflow:hidden;position:relative}
+.photo img{width:100%;height:100%;object-fit:cover;aspect-ratio:5/4}
+.pills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:30px}
+.pill{background:#fff;border-radius:20px;padding:22px}
+.pill p{margin:0;color:var(--mute);font-size:15.5px}
+.tag{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px;margin-bottom:18px}
+
+/* servicios */
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px 40px;margin-bottom:44px}
+.head .lead{margin:0}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.card img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.card .in{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1}
+.card p{margin:0 0 18px;color:var(--mute);font-size:15.5px}
+.price{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:14px;font-size:15px;color:var(--mute)}
+.price b{font-size:22px;color:var(--ink);white-space:nowrap}
+
+/* cifras */
+.stats{background:var(--blue);color:#fff}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.nums div{border-left:2px solid rgba(255,255,255,.3);padding-left:20px}
+.nums b{display:block;font:900 clamp(52px,7vw,92px)/1 Archivo;font-stretch:68%}
+.nums span{opacity:.85}
+.note{font-size:13px;opacity:.7;margin-top:30px}
+
+/* proceso */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.steps li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px}
+.steps .n{width:64px;height:64px;border-radius:50%;background:var(--bone);display:grid;place-items:center}
+.steps .n svg{width:30px;height:30px;stroke:var(--blue);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.steps p{margin:0;color:var(--mute);font-size:15.5px}
+.tall img{aspect-ratio:4/5}
+.call{position:absolute;left:20px;bottom:20px;right:20px;background:#fff;border-radius:18px;padding:16px 20px;display:flex;align-items:center;gap:14px;font-size:15px}
+.call b{font-size:19px;display:block}
+
+/* afiches */
+.posters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:14px;background:var(--bone)}
+.post{position:relative;min-height:440px;overflow:hidden;border-radius:6px;display:flex;flex-direction:column;justify-content:space-between;padding:28px}
+.post img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.post>*{position:relative;z-index:1}
+.post .big{font-size:clamp(54px,6.5vw,96px)}
+.post small{font-size:15px;font-weight:600}
+.pb{background:var(--blue);color:#fff}
+.pw{background:#fff}
+.pt{align-self:flex-start;background:#fff;padding:12px 16px 14px;border-radius:4px;margin:0;color:var(--ink);font:800 clamp(28px,2.8vw,38px)/1.02 Archivo;letter-spacing:-.01em;max-width:11ch}
+.pt.r{align-self:flex-end;text-align:right;color:var(--blue)}
+
+/* precios */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.plan{border:1px solid var(--line);background:#fff;border-radius:26px;padding:30px;display:flex;flex-direction:column}
+.plan.hot{background:var(--blue);color:#fff;border-color:var(--blue);transform:translateY(-12px)}
+.plan .amt{font:900 58px/1 Archivo;font-stretch:70%;margin:14px 0 4px;white-space:nowrap}
+.plan .per{opacity:.75;font-size:15px}
+.plan ul{list-style:none;padding:0;margin:24px 0 28px;display:grid;gap:10px;font-size:15.5px}
+.plan li{display:flex;gap:10px}
+.plan li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.6 2.5L13 6.5' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E")}
+.plan .btn{margin-top:auto;justify-content:center}
+.flag{align-self:flex-start;background:var(--red);color:#fff;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px}
+
+/* calculadora */
+.calc{margin-top:48px;background:var(--ink);color:#fff;border-radius:28px;padding:clamp(24px,4vw,44px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,56px);align-items:center}
+.calc label{display:block;font-weight:600;margin:0 0 10px}
+.calc input[type=range]{width:100%;accent-color:var(--red);height:32px}
+.opts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.opts label{display:flex;align-items:center;gap:10px;margin:0;background:rgba(255,255,255,.08);border-radius:999px;padding:10px 16px;font-weight:500;cursor:pointer;min-height:44px}
+.opts input{width:18px;height:18px;accent-color:var(--red)}
+.total{background:var(--blue);border-radius:22px;padding:28px;text-align:center}
+.total b{display:block;font:900 clamp(48px,6vw,76px)/1 Archivo;font-stretch:70%;margin:6px 0;white-space:nowrap}
+.total small{display:block;opacity:.8;font-size:14px}
+
+/* opiniones */
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.q{background:#fff;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:18px}
+.q p{margin:0;font-size:17px}
+.who{display:flex;align-items:center;gap:12px;margin-top:auto;font-size:15px}
+.av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--blue);flex:none}
+.who>span:last-child span{display:block;color:var(--mute);font-size:14px}
+
+/* preguntas */
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:22px 0;font-weight:700;font-size:19px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:36px;height:36px;border-radius:50%;background:var(--bone);display:grid;place-items:center;font-size:22px;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg);background:var(--red);color:#fff}
+.faq details p{margin:0 0 22px;color:var(--mute);max-width:62ch}
+
+/* reserva */
+.book{background:var(--blue);color:#fff}
+.form{background:#fff;color:var(--ink);border-radius:28px;padding:clamp(22px,3vw,36px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.form .full{grid-column:1/-1}
+.form label{font-weight:600;font-size:15px;display:grid;gap:6px}
+.form input,.form select,.form textarea{font:16px Archivo,sans-serif;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);width:100%;min-height:48px;color:var(--ink)}
+.form textarea{min-height:90px;resize:vertical}
+.form .btn{justify-content:center;width:100%}
+.ok{display:none;grid-column:1/-1;background:#e8f7ee;color:#11592f;border-radius:12px;padding:14px 16px;font-weight:600}
+.ok.show{display:block}
+.contact{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:14px}
+.contact li{display:flex;gap:14px;align-items:center}
+.contact .ic{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;flex:none}
+.contact svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.8}
+
+/* pie */
+footer{background:var(--ink);color:#c9cbd3;padding:64px max(5vw,16px) 28px}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
+footer h4{color:#fff;margin:0 0 14px;font-size:16px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:15px}
+footer a{text-decoration:none}footer a:hover{color:#fff}
+.mark{font:900 clamp(96px,20vw,280px)/.8 Archivo;font-stretch:64%;color:#fff;margin:56px 0 24px;letter-spacing:-.02em}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;border-top:1px solid #2b2d33;padding-top:20px;font-size:13.5px}
+.wa{position:fixed;right:18px;bottom:18px;z-index:30;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 28px rgba(0,0,0,.25)}
+.wa svg{width:32px;height:32px;fill:#fff}
+
+@media(max-width:980px){
+  .links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--paper);border-bottom:1px solid var(--line);padding:8px max(5vw,16px) 16px}
+  .links.open{display:flex}.links a{display:block;padding:12px 0;font-size:18px}
+  .menu{display:block}nav .b-red{display:none}
+  .hero .wrap,.two,.calc{grid-template-columns:minmax(0,1fr)}
+  .shot{min-height:380px}.c1{left:14px}
+  .svc,.quotes,.plans{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .plan.hot{transform:none}
+  .posters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.posters .post:first-child{grid-column:1/-1}
+  .nums{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px}
+  .fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  .top .wrap span:nth-child(2){display:none}
+  .svc,.quotes,.plans,.pills,.form,.posters,.fgrid{grid-template-columns:minmax(0,1fr)}
+  .post{min-height:360px}
+  .c2{right:12px;bottom:14px}
+}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap">
+  <span>Lun a sáb · <b>7:00 a.m. – 8:00 p.m.</b></span>
+  <span>Calle 45 # 12-30, Barrio Centro</span>
+  <span>WhatsApp <b>300 123 4567</b></span>
+</div></div>
+
+<header>
+<nav aria-label="Principal">
+  <a class="logo" href="#inicio" aria-label="Giro Lavandería, inicio">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#1a3cf0"/><circle cx="20" cy="20" r="11" fill="none" stroke="#fff" stroke-width="3.5"/><path d="M13 22c3-3 5 3 8 0s5-3 7 0" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><circle cx="31" cy="9" r="3.5" fill="#ff4423"/></svg>
+    <span>GIRO<span class="dot">.</span></span>
+  </a>
+  <ul class="links" id="links">
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#como-funciona">Cómo funciona</a></li>
+    <li><a href="#precios">Precios</a></li>
+    <li><a href="#preguntas">Preguntas</a></li>
+    <li><a href="#agenda">Contacto</a></li>
+  </ul>
+  <a class="btn b-red" href="#agenda">Agenda tu recogida</a>
+  <button class="menu" id="menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="links"><i></i><i></i><i></i></button>
+</nav>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <h1 class="big">Menos ropa sucia. Más vida<span class="dot">.</span></h1>
+      <p>Recogemos tu ropa en casa, la lavamos, secamos y doblamos con cuidado, y te la devolvemos en 24 horas. Tú solo dedica ese tiempo a lo que te gusta.</p>
+      <div class="ctas">
+        <a class="btn b-red" href="#agenda">Agenda tu recogida gratis →</a>
+        <a class="btn b-line" href="#precios">Ver precios</a>
+      </div>
+    </div>
+    <div class="shot">
+      <img src="img/jeans.jpg" alt="Pila de jeans recién lavados y doblados">
+      <div class="chip c1"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>Listo en 24 h</b>Servicio exprés en 6 h</span></div>
+      <div class="chip c2"><span><span class="stars">★★★★★</span><b>4,9 de 5</b>Calificación de clientes</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="tape" aria-hidden="true"><div id="tape"></div></div>
+
+<section class="band about" id="nosotros">
+  <div class="wrap two">
+    <div class="photo"><img src="img/local.jpg" alt="Interior de la lavandería con lavadoras industriales y carros de ropa" loading="lazy"></div>
+    <div>
+      <span class="tag">Nuestra lavandería</span>
+      <h2 class="big">Una cosa menos en tu lista<span class="dot">.</span></h2>
+      <p class="lead">Somos una lavandería de barrio con equipos industriales, detergentes biodegradables y un equipo que trata cada prenda como si fuera propia. Desde una camisa hasta el edredón de la cama.</p>
+      <div class="pills">
+        <div class="pill"><h3>Nuestra misión</h3><p>Devolverte tiempo libre con un servicio de lavado puntual, cuidadoso y fácil de pedir.</p></div>
+        <div class="pill"><h3>Nuestra visión</h3><p>Ser la lavandería de confianza de cada hogar y negocio del barrio, sin pérdidas ni excusas.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="servicios">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="big">Servicios pensados para ti<span class="dot">.</span></h2>
+      <p class="lead">Todo lo que tu ropa necesita, en un solo lugar y con recogida a domicilio.</p>
+    </div>
+    <div class="svc" id="svc"></div>
+  </div>
+</section>
+
+<section class="band stats">
+  <div class="wrap">
+    <div class="nums">
+      <div><b>12K+</b><span>Prendas lavadas al mes</span></div>
+      <div><b>3.500</b><span>Clientes felices</span></div>
+      <div><b>24 h</b><span>Tiempo de entrega</span></div>
+      <div><b>8</b><span>Años cuidando tu ropa</span></div>
+    </div>
+    <p class="note">Cifras de ejemplo para la demostración.</p>
+  </div>
+</section>
+
+<section class="band" id="como-funciona">
+  <div class="wrap two">
+    <div>
+      <span class="tag">Así de fácil</span>
+      <h2 class="big">Cómo funciona Giro<span class="dot">.</span></h2>
+      <p class="lead" style="margin-bottom:30px">Cuatro pasos y tu ropa vuelve limpia, perfumada y doblada a tu puerta.</p>
+      <ol class="steps" id="steps"></ol>
+    </div>
+    <div class="photo tall">
+      <img src="img/doblando.jpg" alt="Persona doblando ropa limpia" loading="lazy">
+      <div class="call"><span class="chip" style="position:static;box-shadow:none;padding:0"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span></span><span>¿Dudas? Llámanos<b>300 123 4567</b></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="posters" aria-label="Campaña">
+  <div class="post pb"><h2 class="big">Suelta la carga<span style="color:#fff">.</span></h2><small>Nosotros nos encargamos del resto.</small></div>
+  <div class="post"><img src="img/cafe.jpg" alt="Taza de café sobre una mesa de madera"><p class="pt">Tu tiempo te queda bien<span class="dot">.</span></p></div>
+  <div class="post pw"><h2 class="big">Una cosa menos<span class="dot">.</span></h2><small>Giro Lavandería</small></div>
+  <div class="post"><img src="img/tambor.jpg" alt="Ropa girando dentro del tambor de una lavadora" loading="lazy"><p class="pt r">Desde aquí lo tomamos nosotros<span class="dot">.</span></p></div>
+  <div class="post"><img src="img/sueteres.jpg" alt="Manos sosteniendo suéteres doblados" loading="lazy"><p class="pt">Empieza fresco<span class="dot">.</span></p></div>
+  <div class="post pb"><h2 class="big">Tu ropa. Nuestro trabajo<span style="color:#fff">.</span></h2><small>Recogida y entrega a domicilio</small></div>
+</section>
+
+<section class="band about" id="precios">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="big">Precios claros, sin sorpresas<span class="dot">.</span></h2>
+      <p class="lead">Elige el plan que se adapte a tu ritmo. Recogida gratis desde 5 kg.</p>
+    </div>
+    <div class="plans" id="plans"></div>
+
+    <div class="calc">
+      <div>
+        <h3 style="font-size:26px">Calcula tu pedido</h3>
+        <p style="opacity:.8;margin:0 0 24px">Mueve la barra y elige los extras para ver el precio estimado.</p>
+        <label for="kg">Kilos de ropa: <span id="kgv">6</span> kg</label>
+        <input type="range" id="kg" min="1" max="30" value="6">
+        <div class="opts" id="opts"></div>
+      </div>
+      <div class="total" aria-live="polite">
+        <small>Total estimado</small>
+        <b id="tot">$0</b>
+        <small id="det">Lavado, secado y doblado</small>
+        <a class="btn b-white" href="#agenda" style="margin-top:20px">Pedir ahora</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="opiniones">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="big">Lo que dicen nuestros clientes<span class="dot">.</span></h2>
+      <p class="lead">Opiniones de ejemplo para la demostración.</p>
+    </div>
+    <div class="quotes" id="quotes"></div>
+  </div>
+</section>
+
+<section class="band about" id="preguntas">
+  <div class="wrap two" style="align-items:start">
+    <div>
+      <span class="tag">Preguntas frecuentes</span>
+      <h2 class="big">Resolvemos tus dudas<span class="dot">.</span></h2>
+      <p class="lead">¿No encuentras tu respuesta? Escríbenos por WhatsApp y te respondemos en minutos.</p>
+      <div class="photo" style="margin-top:28px"><img src="img/canasta.jpg" alt="Canasta con ropa para lavar" loading="lazy"></div>
+    </div>
+    <div class="faq" id="faq"></div>
+  </div>
+</section>
+
+<section class="band book" id="agenda">
+  <div class="wrap two" style="align-items:start">
+    <div>
+      <h2 class="big">Agenda tu recogida<span style="color:#fff">.</span></h2>
+      <p class="lead" style="color:#fff;opacity:.9">Déjanos tus datos y pasamos por tu ropa en el horario que elijas.</p>
+      <ul class="contact">
+        <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span>WhatsApp y teléfono<br><b>300 123 4567</b></span></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span>Visítanos<br><b>Calle 45 # 12-30, Barrio Centro</b></span></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span>Correo<br><b>hola@girolavanderia.com</b></span></li>
+      </ul>
+    </div>
+    <form class="form" id="form" novalidate>
+      <label>Nombre<input name="n" id="f-n" required autocomplete="name" placeholder="Tu nombre"></label>
+      <label>Teléfono<input name="t" id="f-t" required type="tel" autocomplete="tel" placeholder="300 000 0000"></label>
+      <label class="full">Dirección de recogida<input name="d" id="f-d" required autocomplete="street-address" placeholder="Calle, número y barrio"></label>
+      <label>Servicio<select name="s" id="f-s"></select></label>
+      <label>Fecha<input name="f" id="f-f" type="date" required></label>
+      <label class="full">Comentarios<textarea name="c" id="f-c" placeholder="Ej.: tengo una mancha de vino en una camisa blanca"></textarea></label>
+      <button class="btn b-red full" type="submit">Confirmar recogida</button>
+      <p class="ok" id="ok" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a class="logo" href="#inicio" style="color:#fff;gap:0">GIRO<span class="dot">.</span></a><p style="max-width:34ch;margin-top:14px">Lavandería y tintorería con recogida a domicilio. Tu ropa limpia, tu tiempo libre.</p></div>
+      <div><h4>Servicios</h4><ul><li><a href="#servicios">Lavado por kilo</a></li><li><a href="#servicios">Lavado en seco</a></li><li><a href="#servicios">Planchado</a></li><li><a href="#servicios">Edredones</a></li></ul></div>
+      <div><h4>Empresa</h4><ul><li><a href="#nosotros">Nosotros</a></li><li><a href="#precios">Precios</a></li><li><a href="#preguntas">Preguntas</a></li><li><a href="#agenda">Contacto</a></li></ul></div>
+      <div><h4>Horario</h4><ul><li>Lun a vie: 7:00 a.m. – 8:00 p.m.</li><li>Sábados: 8:00 a.m. – 6:00 p.m.</li><li>Domingos: cerrado</li></ul></div>
+    </div>
+    <div class="mark">GIRO<span class="dot">.</span></div>
+    <div class="legal"><span>© 2026 Giro Lavandería. Sitio de demostración.</span><span>Fotos: Unsplash</span></div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/573001234567" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2s.2-1.1.1-1.2-.2-.2-.4-.3z"/></svg></a>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const fmt=n=>'$'+Math.round(n).toLocaleString('es-CO');
+
+const services=[
+  {img:'tambor',t:'Lavado por kilo',d:'Lavado, secado y doblado de tu ropa diaria con detergente hipoalergénico.',p:'$7.500 / kg'},
+  {img:'sueteres',t:'Lavado en seco',d:'Para trajes, abrigos, vestidos y prendas delicadas que no van a la lavadora.',p:'$18.000'},
+  {img:'plancha',t:'Planchado',d:'Camisas, pantalones y uniformes impecables, listos para colgar.',p:'$3.500 / prenda'},
+  {img:'manchas',t:'Quitamanchas',d:'Tratamiento especial para vino, grasa, café, sangre y tinta.',p:'$6.000'},
+  {img:'maquinas',t:'Edredones y cobijas',d:'Lavado profundo de ropa de cama grande en máquinas industriales.',p:'$28.000'},
+  {img:'eco',t:'Lavado ecológico',d:'Productos biodegradables y ciclos de bajo consumo de agua.',p:'+ $1.000 / kg'}
+];
+$('svc').innerHTML=services.map(s=>`<article class="card"><img src="img/${s.img}.jpg" alt="" loading="lazy"><div class="in"><h3>${s.t}</h3><p>${s.d}</p><div class="price">Desde <b>${s.p}</b></div></div></article>`).join('');
+
+const words=['Lavado por kilo','Lavado en seco','Planchado','Quitamanchas','Edredones','Recogida a domicilio','Entrega en 24 h'];
+const row=words.map(w=>`<span>${w}</span>`).join('');
+$('tape').innerHTML=row+row;
+
+const ic={
+  cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  moto:'<circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M9 17h6l-3-7H8M15 6h3l3 11"/>',
+  wash:'<rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="13" r="5"/><path d="M8 6h2"/>',
+  box:'<path d="M3 7l9-4 9 4-9 4-9-4zM3 7v10l9 4 9-4V7M12 11v10"/>'
+};
+const steps=[
+  ['cal','Agenda tu recogida','Por la web o WhatsApp, eliges el día y la franja horaria.'],
+  ['moto','Pasamos por tu ropa','Nuestro mensajero la recoge en la puerta de tu casa u oficina.'],
+  ['wash','Lavamos con cuidado','Separamos por color y tela, tratamos manchas, secamos y doblamos.'],
+  ['box','Te la entregamos','En 24 horas vuelve a tu puerta, limpia, perfumada y empacada.']
+];
+$('steps').innerHTML=steps.map(s=>`<li><span class="n"><svg viewBox="0 0 24 24">${ic[s[0]]}</svg></span><div><h3>${s[1]}</h3><p>${s[2]}</p></div></li>`).join('');
+
+const plans=[
+  {n:'Básico',a:7500,u:'por kilo',l:['Lavado, secado y doblado','Entrega en 48 horas','Recogida gratis desde 5 kg','Detergente hipoalergénico'],b:'Elegir Básico'},
+  {n:'Familiar',a:189000,u:'al mes · hasta 30 kg',hot:1,l:['Todo lo del plan Básico','Entrega en 24 horas','4 recogidas al mes incluidas','10 prendas planchadas gratis','Quitamanchas sin costo'],b:'Elegir Familiar'},
+  {n:'Premium',a:299000,u:'al mes · hasta 50 kg',l:['Todo lo del plan Familiar','Servicio exprés en 6 horas','Recogidas ilimitadas','2 piezas de lavado en seco','Atención prioritaria'],b:'Elegir Premium'}
+];
+$('plans').innerHTML=plans.map(p=>`<div class="plan${p.hot?' hot':''}">${p.hot?'<span class="flag">El más pedido</span>':''}<h3 style="margin-top:${p.hot?14:0}px">Plan ${p.n}</h3><div class="amt">${fmt(p.a)}</div><div class="per">${p.u}</div><ul>${p.l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn ${p.hot?'b-white':'b-ink'}" href="#agenda">${p.b}</a></div>`).join('');
+
+const extras=[['pl','Planchado (+$2.500/kg)',2500,'kg'],['ex','Exprés 6 h (+$12.000)',12000,'fijo'],['eco','Ecológico (+$1.000/kg)',1000,'kg'],['dom','Recogida a domicilio',5000,'dom']];
+$('opts').innerHTML=extras.map(e=>`<label><input type="checkbox" id="x-${e[0]}" value="${e[0]}">${e[1]}</label>`).join('');
+const calc=()=>{
+  const kg=+$('kg').value;$('kgv').textContent=kg;
+  let t=kg*7500,d=['Lavado, secado y doblado'];
+  for(const e of extras){if(!$('x-'+e[0]).checked)continue;
+    if(e[3]==='kg')t+=kg*e[2];else if(e[3]==='fijo')t+=e[2];else if(kg<5)t+=e[2];
+    d.push(e[0]==='dom'?(kg<5?'recogida $5.000':'recogida gratis'):e[1].split(' (')[0].toLowerCase());}
+  $('tot').textContent=fmt(t);$('det').textContent=d.join(' + ');
+};
+$('kg').addEventListener('input',calc);$('opts').addEventListener('change',calc);calc();
+
+const quotes=[
+  ['Laura Gómez','Mamá de tres','Con tres niños la ropa nunca se acababa. Ahora la recogen el lunes y el martes la tengo doblada en casa. Me cambió la semana.'],
+  ['Andrés Rincón','Dueño de restaurante','Les mandamos manteles y uniformes cada semana. Siempre puntuales y las manchas de grasa salen de verdad.'],
+  ['Camila Torres','Estudiante','Pensé que iba a ser caro y es más barato que comprar detergente y pagar la luz. Además huele delicioso.']
+];
+$('quotes').innerHTML=quotes.map(q=>`<figure class="q" style="margin:0"><span class="stars">★★★★★</span><p>“${q[2]}”</p><figcaption class="who"><span class="av">${q[0].split(' ').map(w=>w[0]).join('')}</span><span><b>${q[0]}</b><span>${q[1]}</span></span></figcaption></figure>`).join('');
+
+const faq=[
+  ['¿Cuánto tiempo tardan en entregar mi ropa?','El servicio normal está listo en 24 horas. Si lo necesitas antes, el servicio exprés lo entrega en 6 horas.'],
+  ['¿La recogida a domicilio tiene costo?','Es gratis para pedidos desde 5 kg y para todos los planes mensuales. Para pedidos menores cuesta $5.000.'],
+  ['¿Qué pasa si una prenda se daña o se pierde?','Revisamos y etiquetamos cada prenda al recibirla. En el caso poco probable de daño o pérdida, te la reponemos.'],
+  ['¿Usan productos para piel sensible?','Sí. Usamos detergente hipoalergénico por defecto y tenemos la opción de lavado ecológico con productos biodegradables.'],
+  ['¿Cómo puedo pagar?','Aceptamos efectivo, tarjeta débito y crédito, transferencia y pagos por billetera digital al momento de la entrega.'],
+  ['¿Lavan ropa de empresas, hoteles o restaurantes?','Sí, tenemos planes para negocios con recogidas programadas y facturación mensual. Escríbenos para una cotización.']
+];
+$('faq').innerHTML=faq.map((f,i)=>`<details${i?'':' open'}><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+
+$('f-s').innerHTML=services.map(s=>`<option>${s.t}</option>`).join('');
+const d=new Date();d.setDate(d.getDate()+1);
+$('f-f').value=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+$('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const ok=$('ok'),miss=['f-n','f-t','f-d','f-f'].filter(id=>!$(id).value.trim());
+  ok.className='ok show';
+  if(miss.length){ok.style.background='#fdecea';ok.style.color='#8a1c0c';ok.textContent='Completa nombre, teléfono, dirección y fecha para agendar.';$(miss[0]).focus();return;}
+  ok.style.background='';ok.style.color='';
+  ok.textContent=`¡Listo, ${$('f-n').value.trim().split(' ')[0]}! Te escribiremos al ${$('f-t').value.trim()} para confirmar la recogida. (Formulario de demostración: no se envía ningún dato.)`;
+});
+
+const menu=$('menu'),links=$('links');
+menu.addEventListener('click',()=>{const o=links.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
+links.addEventListener('click',e=>{if(e.target.tagName==='A'){links.classList.remove('open');menu.setAttribute('aria-expanded','false')}});
+}
+</script>
+</body>
+</html>
